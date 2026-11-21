@@ -4,8 +4,8 @@
 
 @section('content')
     <div class="header">
-        <h1>Login Admin</h1>
-        <p>Masuk untuk mengubah atau menghapus pesanan</p>
+        <h1>LOGIN</h1>
+        <p>Masuk terlebih dahulu untuk menyewa lapangan</p>
     </div>
 
     <div class="kotak">
