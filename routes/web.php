@@ -1,3 +1,4 @@
+
 <?php
 
 use Illuminate\Support\Facades\Route;
@@ -14,19 +15,23 @@ Route::get('/tes-koneksi', function () {
         : 'Tabel pelanggan belum ditemukan.';
 });
 
+// Login
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.proses');
 
-Route::post('/logout', [AuthController::class, 'logout'])
-    ->name('logout');
-
+// Daftar pelanggan: bisa dibuka tanpa login
 Route::get('/pelanggan', [PelangganController::class, 'index'])
     ->name('pelanggan.index');
 
-Route::middleware('auth')->group(function () {
+// Fitur khusus pengguna yang sudah login
+Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
+
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
     Route::get('/pelanggan/tambah', [PelangganController::class, 'create'])
         ->name('pelanggan.tambah');
 
@@ -34,11 +39,19 @@ Route::middleware('auth')->group(function () {
         ->name('pelanggan.simpan');
 
     Route::get('/pelanggan/{pelanggan}/edit', [PelangganController::class, 'edit'])
+        ->can('update', 'pelanggan')
         ->name('pelanggan.edit');
 
     Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])
+        ->can('update', 'pelanggan')
         ->name('pelanggan.update');
+});
+
+// Hapus hanya untuk Admin
+Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])
+        ->can('manage-pelanggan')
+        ->can('delete', 'pelanggan')
         ->name('pelanggan.hapus');
 });

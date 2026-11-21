@@ -4,62 +4,60 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Edit Member</title>
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
 </head>
-<body class="bg-light">
+<body>
 
-<div class="container py-5">
-    <div class="card border-0 shadow-sm mx-auto" style="max-width: 550px;">
-        <div class="card-body p-4">
-            <h3 class="fw-bold mb-1">Edit Member</h3>
-            <p class="text-muted mb-4">Perbarui informasi pelanggan.</p>
+<div class="header">
+    <h1>Edit Member</h1>
+    <p>Perbarui informasi pelanggan.</p>
+</div>
 
-            @if ($errors->any())
-                <div class="alert alert-danger">
-                    <ul class="mb-0">
-                        @foreach ($errors->all() as $error)
-                            <li>{{ $error }}</li>
-                        @endforeach
-                    </ul>
-                </div>
-            @endif
-
-            <form action="{{ route('pelanggan.update', $pelanggan->id) }}" method="POST">
-                @csrf
-                @method('PUT')
-
-                <div class="mb-3">
-                    <label class="form-label">Nama</label>
-                    <input type="text" name="nama" class="form-control"
-                    value="{{ old('nama', $pelanggan->nama) }}" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">Email</label>
-                    <input type="email" name="email" class="form-control"
-                    value="{{ old('email', $pelanggan->email) }}" required>
-                </div>
-
-                <div class="mb-3">
-                    <label class="form-label">No. Telepon</label>
-                    <input type="text" name="nomor" class="form-control"
-                    value="{{ old('nomor', $pelanggan->nomor) }}" required>
-                </div>
-
-                <div class="mb-4">
-                    <label class="form-label">Level Member</label>
-                    <select name="levelmember" class="form-select" required>
-                        <option value="Basic" @selected(old('levelmember', $pelanggan->levelmember) == 'Basic')>Basic</option>
-                        <option value="Gold" @selected(old('levelmember', $pelanggan->levelmember) == 'Gold')>Gold</option>
-                        <option value="VIP" @selected(old('levelmember', $pelanggan->levelmember) == 'VIP')>VIP</option>
-                    </select>
-                </div>
-
-                <a href="{{ route('pelanggan.index') }}" class="btn btn-secondary">Batal</a>
-                <button type="submit" class="btn btn-primary">Simpan Perubahan</button>
-            </form>
+<div class="kotak">
+    @if ($errors->any())
+        <div class="alert alert-error">
+            @foreach ($errors->all() as $error)
+                <p>{{ $error }}</p>
+            @endforeach
         </div>
-    </div>
+    @endif
+
+    <form action="{{ route('pelanggan.update', $pelanggan->id) }}" method="POST" class="form">
+        @csrf
+        @method('PUT')
+
+        <div class="form-group">
+            <label>Nama</label>
+            <input type="text" name="nama"
+                   value="{{ old('nama', $pelanggan->nama) }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ old('email', $pelanggan->email) }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>No. Telepon</label>
+            <input type="text" name="nomor"
+                   value="{{ old('nomor', $pelanggan->nomor) }}" required>
+        </div>
+
+        <div class="form-group">
+            <label>Level Member</label>
+            <select name="levelmember" required>
+                <option value="Basic" @selected(old('levelmember', $pelanggan->levelmember) == 'Basic')>Basic</option>
+                <option value="Gold" @selected(old('levelmember', $pelanggan->levelmember) == 'Gold')>Gold</option>
+                <option value="VIP" @selected(old('levelmember', $pelanggan->levelmember) == 'VIP')>VIP</option>
+            </select>
+        </div>
+
+        <button type="submit" class="tombol">Simpan Perubahan</button>
+        <a href="{{ route('pelanggan.index') }}" class="link-kembali">
+            &larr; Kembali ke Daftar Pelanggan
+        </a>
+    </form>
 </div>
 
 </body>

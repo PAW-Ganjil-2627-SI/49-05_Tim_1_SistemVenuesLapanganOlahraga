@@ -23,6 +23,19 @@ return new class extends Migration
             $table->longText('payload');
             $table->integer('last_activity')->index();
         });
+        public function up(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->string('role', 20)->default('petugas');
+    });
+}
+
+public function down(): void
+{
+    Schema::table('users', function (Blueprint $table) {
+        $table->dropColumn('role');
+    });
+}
 }
 public function down(): void
 {

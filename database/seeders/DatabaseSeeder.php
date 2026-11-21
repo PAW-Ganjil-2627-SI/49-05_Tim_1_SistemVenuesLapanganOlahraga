@@ -10,19 +10,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        User::updateOrCreate(
-            ['username' => 'admin'],
-            [
-                'password' => Hash::make('admin123'),
-                'role' => 'admin',
-            ]
-        );
-        User::updateOrCreate(
-            ['username' => 'fairuz'],
-            [
-                'password' => Hash::make('fairuz123'),
-                'role' => 'admin',
-            ]
-        );
+        User::where('username', 'admin')->update([
+    'role' => 'admin',
+    ]);
+        User::where('username', 'fairuz')->update([
+    'role' => 'petugas',
+    ]);
     }
 }

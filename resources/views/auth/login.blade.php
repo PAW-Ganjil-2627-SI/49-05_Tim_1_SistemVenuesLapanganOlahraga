@@ -54,9 +54,8 @@
                     Masuk
                 </button>
 
-                <a href="{{ route('pelanggan.index') }}"
-                   class="btn btn-outline-secondary w-100 mt-2">
-                    Kembali ke Daftar Pelanggan
+                <a href="{{ route('pelanggan.index') }}" class="btn btn-outline-primary w-100">
+                  Kembali ke Daftar Pelanggan
                 </a>
             </form>
         </div>
