@@ -15,18 +15,15 @@ Route::get('/tes-koneksi', function () {
         : 'Tabel pelanggan belum ditemukan.';
 });
 
-// Login
 Route::get('/login', [AuthController::class, 'showLogin'])
     ->name('login');
 
 Route::post('/login', [AuthController::class, 'login'])
     ->name('login.proses');
 
-// Daftar pelanggan: bisa dibuka tanpa login
 Route::get('/pelanggan', [PelangganController::class, 'index'])
     ->name('pelanggan.index');
 
-// Fitur khusus pengguna yang sudah login
 Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
@@ -47,7 +44,6 @@ Route::middleware(['auth', 'role:admin,petugas'])->group(function () {
         ->name('pelanggan.update');
 });
 
-// Hapus hanya untuk Admin
 Route::middleware(['auth', 'role:admin'])->group(function () {
 
     Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])
