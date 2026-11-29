@@ -6,6 +6,7 @@ use Illuminate\Support\Facades\Schema;
 use Illuminate\Support\Facades\DB;
 use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\WilayahController;
 
 Route::get('/tes-koneksi', function () {
     DB::connection()->getPdo();
@@ -51,3 +52,5 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
         ->can('delete', 'pelanggan')
         ->name('pelanggan.hapus');
 });
+Route::get('/wilayah', [WilayahController::class, 'index'])
+    ->name('wilayah.index');
