@@ -158,3 +158,34 @@ input[type="password"] { width:100%; padding:10px; border:1px solid #bbb; border
 input[type="password"]:focus { outline:none; border-color:#2a408a; }
 
 .badge { background:#2a408a; color:#fff; font-size:12px; padding:2px 8px; border-radius:10px; }
+
+.cuaca-sorot { display: flex; align-items: center; gap: 24px; flex-wrap: wrap; }
+.cuaca-sorot img { width: 96px; height: 96px; }
+.cuaca-suhu { font-size: 56px; font-weight: bold; color: #2a408a; line-height: 1; }
+.cuaca-desc { font-size: 20px; margin: 6px 0 12px 0; }
+
+.chip { display: inline-block; background: #eef3ee; border-radius: 20px; padding: 6px 14px; font-size: 14px; margin: 0 6px 6px 0; }
+
+.saran { display: inline-block; padding: 8px 16px; border-radius: 8px; font-weight: bold; font-size: 15px; margin-top: 6px; }
+.saran-ok { background: #e3f4e8; color: #1e7a3c; }
+.saran-no { background: #fdeaea; color: #b03a2e; }
+
+.jam-wrap { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 10px; }
+.jam-kartu { flex: 0 0 auto; min-width: 104px; text-align: center; border: 1px solid #dde5dd; border-radius: 12px; padding: 14px 10px; background: #fafcfa; }
+.jam-kartu:hover { border-color: #2a408a; box-shadow: 0 2px 8px rgba(42, 64, 138, 0.18); }
+.jam-kartu img { width: 44px; height: 44px; margin: 6px 0; }
+.jam-waktu { font-weight: bold; color: #2a408a; }
+.jam-suhu { font-size: 22px; font-weight: bold; }
+.jam-ket { font-size: 13px; color: #55655a; margin: 2px 0 8px 0; }
+.jam-lembap { margin-top: 8px; }
+
+.jam-hujan { font-size: 12px; border-radius: 10px; padding: 3px 8px; display: inline-block; }
+.hujan-ya { background: #dbe8fb; color: #1f4fa3; }
+.hujan-tidak { background: #eef3ee; color: #55655a; }
+
+.sumber { text-align: center; font-size: 13px; color: #55655a; margin-bottom: 20px; }
+
+@media (max-width: 600px) {
+    .cuaca-suhu { font-size: 44px; }
+    .cuaca-sorot img { width: 72px; height: 72px; }
+}

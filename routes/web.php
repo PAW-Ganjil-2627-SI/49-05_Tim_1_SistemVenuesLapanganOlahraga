@@ -4,10 +4,15 @@
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\PesananController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CuacaController;
 
 // Publik: bisa diakses tanpa login
 Route::get('/', [PesananController::class, 'index'])
     ->name('home');
+
+// Publik: prakiraan cuaca BMKG
+Route::get('/cuaca', [CuacaController::class, 'index'])
+    ->name('cuaca');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {

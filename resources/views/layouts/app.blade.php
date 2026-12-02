@@ -8,6 +8,8 @@
 </head>
 <body>
     <nav class="navbar">
+        <a href="{{ route('cuaca') }}" @class(['active' => request()->is('cuaca')])>Cuaca</a>
+
         <a href="{{ url('/') }}" @class(['active' => request()->is('/')])>Beranda</a>
 
         @can('lihat-rekap')
