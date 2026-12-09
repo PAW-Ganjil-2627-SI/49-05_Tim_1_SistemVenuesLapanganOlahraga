@@ -10,7 +10,8 @@
 <div class="wrapper @yield('lebar')">
 
     <nav class="navbar">
-        <a href="{{ route('peralatan.index') }}" @class(['active' => request()->routeIs('peralatan.index')])>Beranda</a>
+        <a href="{{ route('home') }}" @class(['active' => request()->routeIs('home')])>Lapangan</a>
+        <a href="{{ route('cuaca') }}" @class(['active' => request()->routeIs('cuaca')])>Cuaca</a>
 
         @can('kelola-pengguna')
             <a href="{{ route('pengguna.index') }}" @class(['active' => request()->routeIs('pengguna.index')])>Pengguna</a>
@@ -28,7 +29,7 @@
     </nav>
 
     <header class="banner">
-        <h1>Rental Alat Olahraga</h1>
+        <h1>@yield('judul', 'Rental Alat Olahraga')</h1>
         <p>@yield('subjudul', 'Sewa perlengkapan olahraga favoritmu dengan mudah')</p>
     </header>
 

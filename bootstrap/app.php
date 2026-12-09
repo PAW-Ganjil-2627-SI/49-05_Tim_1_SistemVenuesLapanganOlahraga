@@ -11,15 +11,14 @@ return Application::configure(basePath: dirname(__DIR__))
         commands: __DIR__.'/../routes/console.php',
         health: '/up',
     )
-
-->withMiddleware(function (Middleware $middleware): void {
-    $middleware->alias([
-        'peran' => \App\Http\Middleware\PeranMiddleware::class,
-    ]);
-    $middleware->redirectGuestsTo(fn () => route('login'));
-    $middleware->redirectUsersTo(fn () => route('peralatan.index'));
+    ->withMiddleware(function (Middleware $middleware): void {
+        $middleware->alias([
+            'role'  => \App\Http\Middleware\CekRole::class,        // modul lapangan
+            'peran' => \App\Http\Middleware\PeranMiddleware::class, // modul peralatan
+        ]);
+        $middleware->redirectGuestsTo(fn () => route('login'));
+        $middleware->redirectUsersTo(fn () => route('home'));
     })
-        
     ->withExceptions(function (Exceptions $exceptions): void {
         $exceptions->shouldRenderJsonWhen(
             fn (Request $request) => $request->is('api/*') || $request->expectsJson(),

@@ -1,10 +1,12 @@
 @extends('layouts.app')
 
-@section('title', 'Login Admin')
+@section('title', 'Login')
+@section('judul', 'Sewa Lapangan Olahraga')
+@section('subjudul', 'Masuk terlebih dahulu untuk menyewa lapangan')
 @section('lebar', 'kecil')
 
 @section('content')
-    <h2>Login Admin</h2>
+    <h2>Login</h2>
 
     <form action="{{ route('login.proses') }}" method="POST">
         @csrf

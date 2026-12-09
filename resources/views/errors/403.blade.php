@@ -7,6 +7,6 @@
     <div style="text-align:center;">
         <h1>403</h1>
         <p>{{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}</p>
-        <a class="btn" href="{{ route('peralatan.index') }}">Kembali ke Beranda</a>
+        <a class="btn" href="{{ route('home') }}">Kembali ke Beranda</a>
     </div>
 @endsection

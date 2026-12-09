@@ -10,7 +10,7 @@ class AuthController extends Controller
     public function showLogin()
     {
         if (Auth::check()) {
-            return redirect()->route('peralatan.index');
+            return redirect()->route('home');
         }
 
         return view('auth.login');
@@ -26,8 +26,8 @@ class AuthController extends Controller
         if (Auth::attempt($credentials, $request->boolean('remember'))) {
             $request->session()->regenerate();
 
-            return redirect()->intended(route('peralatan.index'))
-                ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
+            return redirect()->route('home')
+            ->with('success', 'Selamat datang, ' . Auth::user()->username . '!');
         }
 
         return back()
@@ -41,7 +41,7 @@ class AuthController extends Controller
         $request->session()->invalidate();
         $request->session()->regenerateToken();
 
-        return redirect()->route('peralatan.index')
+        return redirect()->route('home')
             ->with('success', 'Anda berhasil logout.');
     }
 }
