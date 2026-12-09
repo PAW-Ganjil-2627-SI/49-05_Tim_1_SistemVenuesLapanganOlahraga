@@ -1,6 +1,8 @@
 @extends('layouts.app')
 
 @section('title', 'Login')
+@section('judul', 'Sewa Lapangan Olahraga')
+@section('subjudul', 'Masuk terlebih dahulu untuk menyewa lapangan')
 @section('lebar', 'kecil')
 
 @section('content')

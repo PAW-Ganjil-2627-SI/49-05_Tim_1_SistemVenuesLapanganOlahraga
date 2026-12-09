@@ -11,9 +11,7 @@
         <a href="{{ route('cuaca') }}" @class(['active' => request()->is('cuaca')])>Cuaca</a>
 
         <a href="{{ url('/') }}" @class(['active' => request()->is('/')])>Beranda</a>
-
-        <a href="{{ route('peralatan.index') }}" @class(['active' => request()->routeIs('peralatan.*')])>Peralatan</a>
-
+        
         @can('lihat-rekap')
             <a href="{{ route('pesanan.rekap') }}" @class(['active' => request()->is('pesanan/rekap')])>Rekap Pesanan</a>
         @endcan
