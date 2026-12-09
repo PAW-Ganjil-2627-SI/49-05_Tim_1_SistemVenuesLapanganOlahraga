@@ -1,18 +1,46 @@
-
 <?php
 
 use App\Http\Controllers\AuthController;
-use App\Http\Controllers\PesananController;
-use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CuacaController;
+use App\Http\Controllers\PesananController;
+use App\Http\Controllers\PeralatanController;
+use App\Http\Controllers\UserController;
+use App\Http\Controllers\WilayahController;
+use Illuminate\Support\Facades\Route;
 
-// Publik: bisa diakses tanpa login
+/*
+|--------------------------------------------------------------------------
+| Modul LAPANGAN (pesanan lapangan + cuaca)
+|--------------------------------------------------------------------------
+*/
+
+// Publik: beranda = daftar lapangan & pesanan
 Route::get('/', [PesananController::class, 'index'])
     ->name('home');
 
 // Publik: prakiraan cuaca BMKG
 Route::get('/cuaca', [CuacaController::class, 'index'])
     ->name('cuaca');
+
+/*
+|--------------------------------------------------------------------------
+| Modul PERALATAN (rental alat) + WILAYAH (API)
+|--------------------------------------------------------------------------
+*/
+
+// Publik: daftar peralatan (dipindah dari '/' ke '/peralatan' karena '/' dipakai beranda lapangan)
+Route::get('/peralatan', [PeralatanController::class, 'index'])
+    ->name('peralatan.index');
+
+// Publik: W11 API - Wilayah
+Route::get('/wilayah', [WilayahController::class, 'index'])
+    ->name('wilayah.index');
+
+/*
+|--------------------------------------------------------------------------
+| Autentikasi (dipakai bersama kedua modul)
+|--------------------------------------------------------------------------
+*/
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
@@ -26,6 +54,11 @@ Route::middleware('guest')->group(function () {
 // Hanya untuk yang SUDAH login
 Route::middleware('auth')->group(function () {
 
+    Route::post('/logout', [AuthController::class, 'logout'])
+        ->name('logout');
+
+    // ---------- Modul LAPANGAN ----------
+
     // Membuat pesanan: wajib login
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])
         ->name('pesanan.create');
@@ -33,18 +66,13 @@ Route::middleware('auth')->group(function () {
     Route::post('/pesanan', [PesananController::class, 'store'])
         ->name('pesanan.store');
 
-    // Logout
-    Route::post('/logout', [AuthController::class, 'logout'])
-        ->name('logout');
-
-    // Rekap pesanan: menggunakan Gate
+    // Rekap pesanan: dijaga Gate (hanya admin)
     Route::get('/pesanan/rekap', [PesananController::class, 'rekap'])
         ->can('lihat-rekap')
         ->name('pesanan.rekap');
 
     // Edit pesanan: admin dan pengguna
     Route::middleware('role:admin,pengguna')->group(function () {
-
         Route::get('/pesanan/{pesanan}/edit', [PesananController::class, 'edit'])
             ->name('pesanan.edit')
             ->can('update', 'pesanan');
@@ -59,4 +87,33 @@ Route::middleware('auth')->group(function () {
         ->name('pesanan.destroy')
         ->middleware('role:admin')
         ->can('delete', 'pesanan');
+
+    // ---------- Modul PERALATAN ----------
+
+    // Daftar pengguna: dijaga Gate (hanya admin)
+    Route::get('/pengguna', [UserController::class, 'index'])
+        ->can('kelola-pengguna')
+        ->name('pengguna.index');
+
+    Route::middleware('peran:admin,petugas')->group(function () {
+        Route::get('/peralatan/create', [PeralatanController::class, 'create'])
+            ->name('peralatan.create');
+
+        Route::post('/peralatan', [PeralatanController::class, 'store'])
+            ->name('peralatan.store');
+
+        // Dijaga Policy (aturan per data)
+        Route::get('/peralatan/{peralatan}/edit', [PeralatanController::class, 'edit'])
+            ->name('peralatan.edit')
+            ->can('update', 'peralatan');
+
+        Route::put('/peralatan/{peralatan}', [PeralatanController::class, 'update'])
+            ->name('peralatan.update')
+            ->can('update', 'peralatan');
+    });
+
+    Route::delete('/peralatan/{peralatan}', [PeralatanController::class, 'destroy'])
+        ->name('peralatan.destroy')
+        ->middleware('peran:admin')
+        ->can('delete', 'peralatan');
 });

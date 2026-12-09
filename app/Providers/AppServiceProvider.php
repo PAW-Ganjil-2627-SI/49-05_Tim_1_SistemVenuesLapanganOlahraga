@@ -15,7 +15,10 @@ class AppServiceProvider extends ServiceProvider
 
     public function boot(): void
     {
-        // Gate: izin bernama. Hanya admin yang boleh melihat rekap pesanan.
+        // Modul lapangan: hanya admin yang boleh melihat rekap pesanan.
         Gate::define('lihat-rekap', fn (User $user) => $user->hasRole('admin'));
+
+        // Modul peralatan: hanya admin yang boleh mengelola pengguna.
+        Gate::define('kelola-pengguna', fn (User $user) => $user->hasRole('admin'));
     }
 }

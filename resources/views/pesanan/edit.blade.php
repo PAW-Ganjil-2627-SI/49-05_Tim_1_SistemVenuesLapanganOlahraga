@@ -1,4 +1,4 @@
-@extends('layouts.app')
+@extends('layouts.lapangan')
 
 @section('title', 'Edit Pesanan')
 

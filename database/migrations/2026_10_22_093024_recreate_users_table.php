@@ -8,6 +8,12 @@ return new class extends Migration
 {
     public function up(): void
     {
+        // Skema users (username + role) kini sudah dibuat oleh migrasi 0001.
+        // Lewati agar tidak menghapus data users yang sudah ada.
+        if (Schema::hasColumn('users', 'username')) {
+            return;
+        }
+
         Schema::dropIfExists('sessions');
         Schema::dropIfExists('users');
 

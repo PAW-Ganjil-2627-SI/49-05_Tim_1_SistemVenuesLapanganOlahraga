@@ -1,14 +1,12 @@
 @extends('layouts.app')
 
 @section('title', '403 - Akses Ditolak')
+@section('lebar', 'kecil')
 
 @section('content')
-    <div class="header">
+    <div style="text-align:center;">
         <h1>403</h1>
         <p>{{ $exception->getMessage() ?: 'Anda tidak memiliki hak akses.' }}</p>
-    </div>
-
-    <div class="kotak tengah">
-        <a href="{{ route('home') }}" class="tombol">Kembali ke Beranda</a>
+        <a class="btn" href="{{ route('home') }}">Kembali ke Beranda</a>
     </div>
 @endsection
