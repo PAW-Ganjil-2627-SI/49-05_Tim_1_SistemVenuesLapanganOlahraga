@@ -1,19 +1,19 @@
 body {
     font-family: Arial, sans-serif;
-    background-color: #eef3ee;  
+    background-color: #eef3ee;
     color: #243024;
     margin: 0;
     padding: 20px;
 }
 
 .header {
-    background-color: #2a408a;  
+    background-color: #2a408a;
     color: #ffffff;
     text-align: center;
     padding: 40px 20px;
     border-radius: 12px;
     max-width: 800px;
-    margin: 0 auto 25px auto; 
+    margin: 0 auto 25px auto;
 }
 .header h1 {
     margin: 0 0 10px 0;
@@ -75,7 +75,7 @@ body {
     cursor: pointer;
 }
 .tombol:hover {
-    background-color: #3c5abd; 
+    background-color: #3c5abd;
 }
 .link-kembali {
     display: inline-block;
@@ -87,23 +87,38 @@ body {
     margin-bottom: 18px;
 }
 .form-group label {
-    display: block;              
+    display: block;
     font-weight: bold;
     margin-bottom: 6px;
 }
 .form-group input[type="text"],
+.form-group input[type="date"],
+.form-group input[type="time"],
 .form-group select {
     width: 100%;
     padding: 10px;
     border: 1px solid #bbbbbb;
     border-radius: 8px;
     font-size: 16px;
-    box-sizing: border-box;      
+    font-family: inherit;
+    background: #ffffff;
+    box-sizing: border-box;
 }
 .form-group input[type="text"]:focus,
+.form-group input[type="date"]:focus,
+.form-group input[type="time"]:focus,
 .form-group select:focus {
     outline: none;
-    border-color: #2a408a;       
+    border-color: #2a408a;
+}
+.form-group input:disabled {
+    background: #f4f4f4;
+    color: #555555;
+}
+.form-baris {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
 }
 .form-centang label {
     display: inline;

@@ -11,7 +11,7 @@ class Lapangan extends Model
     protected $primaryKey = 'id_lapangan';
     public $timestamps = false;
 
-    protected $fillable = ['nama_lapangan', 'jenis_rumput', 'ukuran', 'status_fisik'];
+    protected $fillable = ['nama_lapangan', 'jenis_rumput', 'ukuran', 'status_fisik', 'harga_per_jam'];
 
     public function pesanan(): HasMany
     {

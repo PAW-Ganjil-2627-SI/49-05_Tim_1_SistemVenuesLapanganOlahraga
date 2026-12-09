@@ -16,6 +16,7 @@
                 <th>Jenis Rumput</th>
                 <th>Ukuran</th>
                 <th>Status Fisik</th>
+                <th>Harga Sewa / Jam</th>
             </tr>
             @forelse ($lapangan as $l)
                 <tr>
@@ -23,9 +24,10 @@
                     <td>{{ $l->jenis_rumput }}</td>
                     <td>{{ $l->ukuran }}</td>
                     <td>{{ $l->status_fisik }}</td>
+                    <td>Rp {{ number_format($l->harga_per_jam, 0, ',', '.') }}</td>
                 </tr>
             @empty
-                <tr><td colspan="4">Belum ada data lapangan.</td></tr>
+                <tr><td colspan="5">Belum ada data lapangan.</td></tr>
             @endforelse
         </table>
     </div>
@@ -36,6 +38,8 @@
             <tr>
                 <th>Nama Penyewa</th>
                 <th>Lapangan</th>
+                <th>Tanggal</th>
+                <th>Jam Sewa</th>
                 @if (auth()->check() && auth()->user()->hasRole('admin', 'pengguna'))
                     <th>Aksi</th>
                 @endif
@@ -44,6 +48,8 @@
                 <tr>
                     <td>{{ $p->nama_penyewa }}</td>
                     <td>{{ $p->lapangan->nama_lapangan ?? '-' }}</td>
+                    <td>{{ $p->tanggal_sewa?->format('d/m/Y') ?? '-' }}</td>
+                    <td>{{ $p->rentang_jam }}</td>
                     @if (auth()->check() && auth()->user()->hasRole('admin', 'pengguna'))
                         <td>
                             @can('update', $p)
@@ -62,7 +68,7 @@
                 </tr>
             @empty
                 <tr>
-                    <td colspan="{{ auth()->check() && auth()->user()->hasRole('admin', 'pengguna') ? 3 : 2 }}">Belum ada pesanan.</td>
+                    <td colspan="{{ auth()->check() && auth()->user()->hasRole('admin', 'pengguna') ? 5 : 4 }}">Belum ada pesanan.</td>
                 </tr>
             @endforelse
         </table>

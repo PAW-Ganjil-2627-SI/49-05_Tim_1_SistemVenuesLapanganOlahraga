@@ -10,6 +10,8 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
+        $this->call(LapanganSeeder::class);
+
         // Dipakai kedua modul
         User::updateOrCreate(['username' => 'admin'], [
             'password' => Hash::make('admin123'),
