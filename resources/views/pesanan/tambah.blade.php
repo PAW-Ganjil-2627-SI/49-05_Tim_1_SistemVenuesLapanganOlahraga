@@ -24,15 +24,21 @@
             </div>
 
             <div class="form-group">
-                <label for="lapangan">Sewa Lapangan:</label>
-                <select id="lapangan" name="id_lapangan" required>
-                    @foreach ($daftar as $l)
-                        <option value="{{ $l->id_lapangan }}" @selected(old('id_lapangan') == $l->id_lapangan)>
-                            {{ $l->nama_lapangan }}
-                        </option>
-                    @endforeach
-                </select>
-            </div>
+    <label for="lapangan">Sewa Lapangan:</label>
+
+    <select id="lapangan" name="id_lapangan" required>
+        <option value="">-- Pilih Lapangan --</option>
+
+        @forelse ($daftar as $l)
+            <option value="{{ $l->id_lapangan }}"
+                @selected(old('id_lapangan') == $l->id_lapangan)>
+                {{ $l->nama_lapangan }}
+            </option>
+        @empty
+            <option value="" disabled>Belum ada lapangan tersedia</option>
+        @endforelse
+    </select>
+</div>
 
             <div class="form-group form-centang">
                 <input type="checkbox" id="setuju" required>
@@ -43,7 +49,7 @@
         </form>
 
         <div class="tengah">
-            <a href="{{ route('home') }}" class="link-kembali">&larr; Kembali ke daftar lapangan</a>
+        <a href="{{ route('pesanan.index') }}" class="link-kembali">&larr; Kembali ke daftar pesanan</a>
         </div>
     </div>
 @endsection
