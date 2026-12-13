@@ -20,5 +20,8 @@ class AppServiceProvider extends ServiceProvider
 
         // Modul peralatan: hanya admin yang boleh mengelola pengguna.
         Gate::define('kelola-pengguna', fn (User $user) => $user->hasRole('admin'));
+
+        // Modul pelanggan: hanya admin yang boleh menghapus member.
+        Gate::define('manage-pelanggan', fn (User $user) => $user->hasRole('admin'));
     }
 }

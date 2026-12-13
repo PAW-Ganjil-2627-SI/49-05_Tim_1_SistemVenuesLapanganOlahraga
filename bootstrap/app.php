@@ -12,9 +12,11 @@ return Application::configure(basePath: dirname(__DIR__))
         health: '/up',
     )
     ->withMiddleware(function (Middleware $middleware): void {
+        // Satu middleware peran untuk semua modul; dua nama alias dipertahankan
+        // agar route lama ('role:...' dan 'peran:...') tetap bekerja.
         $middleware->alias([
-            'role'  => \App\Http\Middleware\CekRole::class,        // modul lapangan
-            'peran' => \App\Http\Middleware\PeranMiddleware::class, // modul peralatan
+            'role'  => \App\Http\Middleware\CekRole::class,
+            'peran' => \App\Http\Middleware\CekRole::class,
         ]);
         $middleware->redirectGuestsTo(fn () => route('login'));
         $middleware->redirectUsersTo(fn () => route('home'));

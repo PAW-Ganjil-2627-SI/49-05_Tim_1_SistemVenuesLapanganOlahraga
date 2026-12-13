@@ -4,25 +4,11 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Pelanggan & Member</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
+    <link rel="stylesheet" href="{{ asset('css/pelanggan.css') }}">
 </head>
 <body>
 
-    {{-- Navigasi --}}
-    <div class="navbar">
-    @auth
-        <span class="badge">{{ ucfirst(Auth::user()->role) }}</span>
-
-        <form action="{{ route('logout') }}" method="POST" class="inline">
-            @csrf
-            <button type="submit">
-                Logout ({{ Auth::user()->username }})
-            </button>
-        </form>
-    @else
-        <a href="{{ route('login') }}">Login Admin</a>
-    @endauth
-</div>
+    @include('layouts.partials.nav')
 
     {{-- Header --}}
     <div class="header">

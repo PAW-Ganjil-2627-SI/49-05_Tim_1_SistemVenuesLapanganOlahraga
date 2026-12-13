@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CuacaController;
+use App\Http\Controllers\PelangganController;
 use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PeralatanController;
 use App\Http\Controllers\UserController;
@@ -35,6 +36,16 @@ Route::get('/peralatan', [PeralatanController::class, 'index'])
 // Publik: W11 API - Wilayah
 Route::get('/wilayah', [WilayahController::class, 'index'])
     ->name('wilayah.index');
+
+/*
+|--------------------------------------------------------------------------
+| Modul PELANGGAN (member)
+|--------------------------------------------------------------------------
+*/
+
+// Publik: daftar pelanggan
+Route::get('/pelanggan', [PelangganController::class, 'index'])
+    ->name('pelanggan.index');
 
 /*
 |--------------------------------------------------------------------------
@@ -116,4 +127,30 @@ Route::middleware('auth')->group(function () {
         ->name('peralatan.destroy')
         ->middleware('peran:admin')
         ->can('delete', 'peralatan');
+
+    // ---------- Modul PELANGGAN ----------
+
+    // Tambah dan edit: admin dan petugas
+    Route::middleware('role:admin,petugas')->group(function () {
+        Route::get('/pelanggan/tambah', [PelangganController::class, 'create'])
+            ->name('pelanggan.tambah');
+
+        Route::post('/pelanggan', [PelangganController::class, 'store'])
+            ->name('pelanggan.simpan');
+
+        Route::get('/pelanggan/{pelanggan}/edit', [PelangganController::class, 'edit'])
+            ->can('update', 'pelanggan')
+            ->name('pelanggan.edit');
+
+        Route::put('/pelanggan/{pelanggan}', [PelangganController::class, 'update'])
+            ->can('update', 'pelanggan')
+            ->name('pelanggan.update');
+    });
+
+    // Hapus: khusus admin (middleware + Gate + Policy)
+    Route::delete('/pelanggan/{pelanggan}', [PelangganController::class, 'destroy'])
+        ->middleware('role:admin')
+        ->can('manage-pelanggan')
+        ->can('delete', 'pelanggan')
+        ->name('pelanggan.hapus');
 });
