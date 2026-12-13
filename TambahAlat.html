@@ -1,0 +1,89 @@
+<?php
+require "koneksi.php";
+</php>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tambah Alat Olahraga</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 500px;
+            margin: auto;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        input, select {
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+
+        button {
+            border: none;
+            padding: 9px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+        label {
+            text-align: center;
+
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h2>Tambah Perlengkapan</h2>
+
+    <form>
+
+            <label>Nama Alat:</label><br>
+                <input type="text" name="nama">
+
+        <br><br>
+
+                <label>Kategori:</label><br>
+                <select name="kategori">
+                <option>Raket</option>
+                <option>Bola</option>
+                <option>Sepatu</option>
+                </select>
+
+        <br><br>
+
+                <label>Tarif Sewa:</label><br>
+                <input type="number" name="tarif">
+
+
+        <br><br>
+
+        <button type="submit">Simpan</button>
+
+    </form>
+
+</div>
+
+</body>
+</html>

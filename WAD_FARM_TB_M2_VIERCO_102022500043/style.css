@@ -1,0 +1,8 @@
+body { font-family: Arial, sans-serif; margin: 40px; background: #f4f6f8; }
+.container { background: white; padding: 25px; border-radius: 10px; max-width: 900px; margin: auto; box-shadow: 0 3px 10px rgba(0,0,0,0.08); }
+.container.kecil { max-width: 500px; }
+table { width: 100%; border-collapse: collapse; margin-top: 15px; }
+th, td { padding: 12px; text-align: left; border-bottom: 1px solid #ddd; }
+input, select { padding: 8px; margin-top: 5px; border-radius: 5px; border: 1px solid #ccc; width: 100%; box-sizing: border-box; }
+button, .btn { border: none; padding: 9px 18px; border-radius: 5px; cursor: pointer; background: #2563eb; color: white; text-decoration: none; display: inline-block; font-size: 14px; }
+.kanan { text-align: right; margin-top: 20px; }

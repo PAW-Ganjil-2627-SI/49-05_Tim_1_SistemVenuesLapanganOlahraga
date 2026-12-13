@@ -1,0 +1,110 @@
+<?php
+require "koneksi.php";
+</php>
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Rental Alat Olahraga</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+
+
+        .container {
+            background-color: white;
+            padding: 25px;
+            border-radius: 10px;
+            max-width: 900px;
+            margin: auto;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.08);
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 15px;
+        }
+
+        th {
+            padding: 12px;
+            text-align: left;
+        }
+
+        td {
+            padding: 12px;
+        }
+
+        input, select {
+            padding: 8px;
+            margin-top: 5px;
+            border-radius: 5px;
+        }
+
+        button {
+            border: none;
+            padding: 9px 18px;
+            border-radius: 5px;
+            cursor: pointer;
+        }
+
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Rental Alat Olahraga</h1>
+
+    <hr>
+
+    <h2>Data Perlengkapan Olahraga</h2>
+
+    <table>
+        <tr>
+            <th>No</th>
+            <th>Nama Alat</th>
+            <th>Kategori</th>
+            <th>Tarif Sewa</th>
+        </tr>
+
+        <tr>
+            <td>1</td>
+            <td>Raket Badminton</td>
+            <td>Raket</td>
+            <td>Rp10.000 / jam</td>
+        </tr>
+
+        <tr>
+            <td>2</td>
+            <td>Bola Futsal</td>
+            <td>Bola</td>
+            <td>Rp15.000 / jam</td>
+        </tr>
+
+        <tr>
+            <td>3</td>
+            <td>Sepatu Futsal</td>
+            <td>Sepatu</td>
+            <td>Rp35.000 / jam</td>
+        </tr>
+    </table>
+
+        <br><br>
+
+        <div style="text-align: right;">
+
+        <button type="Tambah Peralatan">Tambah Peralatan</button>
+
+        </div>
+    </form>
+
+</div>
+
+</body>
+</html>
