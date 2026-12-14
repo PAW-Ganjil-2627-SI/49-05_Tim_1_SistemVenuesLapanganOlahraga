@@ -154,3 +154,8 @@ Route::middleware('auth')->group(function () {
         ->can('delete', 'pelanggan')
         ->name('pelanggan.hapus');
 });
+
+// Endpoint API untuk praktikum deployment
+Route::get('/api/peralatan', function () {
+    return \App\Models\Peralatan::all();
+});
