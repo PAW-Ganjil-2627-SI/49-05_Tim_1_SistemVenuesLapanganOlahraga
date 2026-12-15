@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LapanganApiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CuacaController;
 use App\Http\Controllers\PelangganController;
@@ -9,25 +10,13 @@ use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
 use Illuminate\Support\Facades\Route;
 
-/*
-|--------------------------------------------------------------------------
-| Modul LAPANGAN (pesanan lapangan + cuaca)
-|--------------------------------------------------------------------------
-*/
-
 // Publik: beranda = daftar lapangan & pesanan
-Route::get('/', [PesananController::class, 'index'])
+Route::get('/lapangan', [PesananController::class, 'index'])
     ->name('home');
 
 // Publik: prakiraan cuaca BMKG
 Route::get('/cuaca', [CuacaController::class, 'index'])
     ->name('cuaca');
-
-/*
-|--------------------------------------------------------------------------
-| Modul PERALATAN (rental alat) + WILAYAH (API)
-|--------------------------------------------------------------------------
-*/
 
 // Publik: daftar peralatan (dipindah dari '/' ke '/peralatan' karena '/' dipakai beranda lapangan)
 Route::get('/peralatan', [PeralatanController::class, 'index'])
@@ -47,11 +36,9 @@ Route::get('/wilayah', [WilayahController::class, 'index'])
 Route::get('/pelanggan', [PelangganController::class, 'index'])
     ->name('pelanggan.index');
 
-/*
-|--------------------------------------------------------------------------
-| Autentikasi (dipakai bersama kedua modul)
-|--------------------------------------------------------------------------
-*/
+    // API publik untuk deployment
+Route::get('/api/lapangan', [LapanganApiController::class, 'index'])
+    ->name('api.lapangan');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
@@ -67,8 +54,6 @@ Route::middleware('auth')->group(function () {
 
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
-
-    // ---------- Modul LAPANGAN ----------
 
     // Membuat pesanan: wajib login
     Route::get('/pesanan/tambah', [PesananController::class, 'create'])
@@ -99,7 +84,6 @@ Route::middleware('auth')->group(function () {
         ->middleware('role:admin')
         ->can('delete', 'pesanan');
 
-    // ---------- Modul PERALATAN ----------
 
     // Daftar pengguna: dijaga Gate (hanya admin)
     Route::get('/pengguna', [UserController::class, 'index'])

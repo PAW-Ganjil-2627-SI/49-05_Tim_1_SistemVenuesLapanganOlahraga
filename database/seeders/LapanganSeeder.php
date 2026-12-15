@@ -16,6 +16,8 @@ class LapanganSeeder extends Seeder
             4 => ['Futsal Rajawali',      'Vinyl',           '38 x 18 m',  'Baik', 120000],
             5 => ['Mini Soccer Banteng',  'Rumput Sintetis', '60 x 40 m',  'Baik', 250000],
             6 => ['Lapangan Cendrawasih', 'Rumput Sintetis', '50 x 30 m',  'Baik', 200000],
+            7 => ['Lapangan Saparua', 'Rumput Sintetis', '100 x 50m', 'Baik', 350000],
+            8 => ['Merpati',       'Vinyl',           '40 x 20 m',  'Baik', 130000]
         ];
 
         foreach ($data as $id => [$nama, $rumput, $ukuran, $status, $harga]) {

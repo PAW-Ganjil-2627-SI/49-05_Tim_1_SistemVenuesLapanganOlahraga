@@ -9,7 +9,7 @@ class CuacaController extends Controller
     public function index()
     {
         $response = Http::get('https://api.bmkg.go.id/publik/prakiraan-cuaca', [
-            'adm4' => '32.04.12.2005',
+            'adm4' => '32.04.12.2005', 
         ]);
 
         $json = $response->json();
