@@ -1,10 +1,10 @@
 @extends('layouts.lapangan')
 
-@section('title', 'Rekap Pesanan')
+@section('title', 'Data Pesanan')
 
 @section('content')
     <div class="header">
-        <h1>Rekap Pesanan</h1>
+        <h1>Data Pesanan</h1>
         <p>Jumlah pesanan pada setiap lapangan (khusus admin)</p>
     </div>
 

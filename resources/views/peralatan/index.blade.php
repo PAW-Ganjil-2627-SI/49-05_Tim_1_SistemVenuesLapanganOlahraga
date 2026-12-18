@@ -48,9 +48,9 @@
         @endforelse
     </table>
 
-    @auth
+    @if (auth()->user()?->hasRole('admin', 'petugas'))
         <div class="kanan">
             <a class="btn" href="{{ route('peralatan.create') }}">Tambah Peralatan</a>
         </div>
-    @endauth
+    @endif
 @endsection

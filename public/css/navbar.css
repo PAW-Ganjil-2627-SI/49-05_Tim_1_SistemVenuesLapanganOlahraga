@@ -1,0 +1,104 @@
+/* Navigasi utama, dipakai layouts.app dan layouts.lapangan */
+.nav-utama {
+    max-width: var(--nav-lebar, 800px);
+    margin: 0 auto 20px;
+    padding: 10px 14px 10px 18px;
+    flex-wrap: wrap;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    gap: 18px;
+    box-sizing: border-box;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* layouts.app: body tanpa padding, jadi perlu jarak atas dan samping sendiri */
+.nav-utama.nav-atas {
+    margin-top: 20px;
+    max-width: min(var(--nav-lebar, 860px), calc(100% - 40px));
+}
+
+.nav-merek {
+    font-size: 18px;
+    font-weight: bold;
+    color: #2a408a;
+    flex-shrink: 0;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.nav-menu {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 2px;
+    flex: 1 1 auto;
+    flex-wrap: wrap;
+    min-width: 0;
+}
+.nav-menu a {
+    display: block;
+    padding: 8px 10px;
+    border-radius: 8px;
+    color: #243024;
+    font-size: 14px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+.nav-menu a:hover { background: #eef3ee; }
+.nav-menu a.aktif {
+    background: #2a408a;
+    color: #ffffff;
+    font-weight: bold;
+}
+
+.nav-akun {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-left: auto;
+    flex-shrink: 0;
+}
+.nav-akun form { margin: 0; }
+.nav-peran {
+    background: #eef3ee;
+    color: #2a408a;
+    font-size: 12px;
+    padding: 3px 10px;
+    border-radius: 999px;
+}
+.nav-akun button,
+.nav-akun a {
+    display: inline-block;
+    padding: 7px 14px;
+    background: none;
+    border: 1px solid #c9d0c9;
+    border-radius: 8px;
+    color: #243024;
+    font-family: inherit;
+    font-size: 14px;
+    text-decoration: none;
+    cursor: pointer;
+    white-space: nowrap;
+}
+.nav-akun button:hover,
+.nav-akun a:hover { background: #eef3ee; }
+.nav-akun a.aktif { font-weight: bold; }
+
+.nav-utama a:focus-visible,
+.nav-utama button:focus-visible {
+    outline: 2px solid #2a408a;
+    outline-offset: 2px;
+}
+
+@media (max-width: 720px) {
+    .nav-utama { gap: 10px 14px; }
+    .nav-menu {
+        order: 3;
+        flex-basis: 100%;
+        overflow-x: auto;
+    }
+}

@@ -10,7 +10,11 @@ class DatabaseSeeder extends Seeder
 {
     public function run(): void
     {
-        $this->call(LapanganSeeder::class);
+        $this->call([
+            LapanganSeeder::class,
+            PeralatanSeeder::class,
+            PelangganSeeder::class,
+         ]);
 
         // Dipakai kedua modul
         User::updateOrCreate(['username' => 'admin'], [

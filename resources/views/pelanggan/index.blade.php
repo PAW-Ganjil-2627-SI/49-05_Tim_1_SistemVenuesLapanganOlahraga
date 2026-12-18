@@ -1,43 +1,13 @@
-<!DOCTYPE html>
-<html lang="id">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Pelanggan & Member</title>
-    <link rel="stylesheet" href="{{ asset('css/style.css') }}">
-</head>
-<body>
+@extends('layouts.lapangan')
 
-    {{-- Navigasi --}}
-    <div class="navbar">
-    @auth
-        <span class="badge">{{ ucfirst(Auth::user()->role) }}</span>
+@section('title', 'Pelanggan & Member')
 
-        <form action="{{ route('logout') }}" method="POST" class="inline">
-            @csrf
-            <button type="submit">
-                Logout ({{ Auth::user()->username }})
-            </button>
-        </form>
-    @else
-        <a href="{{ route('login') }}">Login Admin</a>
-    @endauth
-</div>
-
-    {{-- Header --}}
+@section('content')
     <div class="header">
-        <h1>Pelanggan & Member</h1>
+        <h1>Pelanggan &amp; Member</h1>
         <p>Pengelolaan data pelanggan dan level member.</p>
     </div>
 
-    {{-- Pesan sukses --}}
-    @if (session('success'))
-        <div class="alert alert-sukses">
-            {{ session('success') }}
-        </div>
-    @endif
-
-    {{-- Daftar Pelanggan --}}
     <div class="kotak">
         <h2>Daftar Pelanggan</h2>
 
@@ -104,12 +74,14 @@
                 </tbody>
             </table>
         </div>
-        <div class="tengah" style="margin-top: 20px;">
-        <a href="{{ route('pelanggan.tambah') }}" class="tombol">
-        + Tambah Member
-         </a>
-    </div>
-</div>
 
-</body>
-</html>
+        {{-- Tombol tambah hanya untuk peran yang boleh mengaksesnya --}}
+        @if (auth()->user()?->hasRole('admin', 'petugas'))
+            <div class="tengah" style="margin-top: 20px;">
+                <a href="{{ route('pelanggan.tambah') }}" class="tombol">
+                    + Tambah Member
+                </a>
+            </div>
+        @endif
+    </div>
+@endsection
