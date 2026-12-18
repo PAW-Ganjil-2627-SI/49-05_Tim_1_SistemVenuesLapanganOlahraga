@@ -9,7 +9,7 @@ use Illuminate\Validation\ValidationException;
 
 class PesananController extends Controller
 {
-    // READ
+
     public function index()
     {
         $lapangan = Lapangan::all();
@@ -40,7 +40,6 @@ class PesananController extends Controller
         return redirect()->route('home')->with('success', 'Pesanan berhasil dikirim.');
     }
 
-    // Halaman rekap (dijaga Gate 'lihat-rekap' di route)
     public function rekap()
     {
         $rekap = Lapangan::withCount('pesanan')->get();
@@ -55,7 +54,7 @@ class PesananController extends Controller
 
     public function update(Request $request, Pesanan $pesanan)
     {
-        // Admin boleh mengubah semua kolom, pengguna hanya boleh mengubah nama penyewa
+
         if ($request->user()->can('updateLapangan', $pesanan)) {
             $data = $request->validate([
                 'nama_penyewa' => 'required|string|max:100',

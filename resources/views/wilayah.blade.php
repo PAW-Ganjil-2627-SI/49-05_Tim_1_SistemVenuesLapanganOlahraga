@@ -6,6 +6,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>Data Provinsi Indonesia</title>
 
+    <link rel="stylesheet" href="{{ asset('css/pelanggan.css') }}">
     <style>
         body {
             font-family: Arial, sans-serif;
@@ -49,6 +50,8 @@
     </style>
 </head>
 <body>
+
+@include('layouts.partials.nav')
 
     <div class="container">
 

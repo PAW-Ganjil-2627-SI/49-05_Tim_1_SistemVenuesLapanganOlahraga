@@ -162,7 +162,7 @@ body {
     background-color: #e04a3a;
 }
 
-.navbar { max-width:800px; margin:0 auto 15px auto; display:flex; justify-content:flex-end; gap:16px; align-items:center; }
+.navbar { flex-wrap:wrap; max-width:800px; margin:0 auto 15px auto; display:flex; justify-content:flex-end; gap:16px; align-items:center; }
 .navbar a, .navbar button { color:#2a408a; background:none; border:none; font-size:15px; cursor:pointer; text-decoration:none; padding:0; font-family:inherit; }
 .navbar a.active { font-weight:bold; }
 .alert { max-width:920px; margin:0 auto 15px auto; padding:12px 16px; border-radius:8px; box-sizing:border-box; }

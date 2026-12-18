@@ -15,6 +15,6 @@ class Lapangan extends Model
 
     public function pesanan(): HasMany
     {
-        return $this->hasMany(Pesanan::class, 'id_lapangan', 'id_lapangan');
+        return $phthis->hasMany(Pesanan::class, 'id_lapangan', 'id_lapangan');
     }
 }

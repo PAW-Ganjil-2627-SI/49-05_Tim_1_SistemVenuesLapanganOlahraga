@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\LapanganApiController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\CuacaController;
 use App\Http\Controllers\PelangganController;
@@ -11,12 +12,6 @@ use App\Models\Lapangan;
 use App\Models\Pelanggan;
 use App\Models\Peralatan;
 use Illuminate\Support\Facades\Route;
-
-/*
-|--------------------------------------------------------------------------
-| Modul LAPANGAN (pesanan lapangan + cuaca)
-|--------------------------------------------------------------------------
-*/
 
 // Publik: beranda = daftar lapangan & pesanan
 Route::get('/lapangan', [PesananController::class, 'index'])
@@ -44,14 +39,12 @@ Route::get('/wilayah', [WilayahController::class, 'index'])
 Route::get('/pelanggan', [PelangganController::class, 'index'])
     ->name('pelanggan.index');
 
-// API publik untuk deployment
-Route::get('/api/lapangan', function () {
-    return Lapangan::all();
-})->name('api.lapangan');
-
 Route::get('/api/pelanggan', function () {
     return Pelanggan::all();
 })->name('api.pelanggan');
+    // API publik untuk deployment
+Route::get('/api/lapangan', [LapanganApiController::class, 'index'])
+    ->name('api.lapangan');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
