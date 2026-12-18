@@ -8,13 +8,16 @@ use App\Http\Controllers\PesananController;
 use App\Http\Controllers\PeralatanController;
 use App\Http\Controllers\UserController;
 use App\Http\Controllers\WilayahController;
+use App\Models\Lapangan;
+use App\Models\Pelanggan;
+use App\Models\Peralatan;
 use Illuminate\Support\Facades\Route;
 
 // Publik: beranda = daftar lapangan & pesanan
 Route::get('/lapangan', [PesananController::class, 'index'])
     ->name('home');
 
-// Publik: prakiraan cuaca BMKG
+// Prakiraan cuaca BMKG
 Route::get('/cuaca', [CuacaController::class, 'index'])
     ->name('cuaca');
 
@@ -22,7 +25,7 @@ Route::get('/cuaca', [CuacaController::class, 'index'])
 Route::get('/peralatan', [PeralatanController::class, 'index'])
     ->name('peralatan.index');
 
-// Publik: W11 API - Wilayah
+// Daftar wilayah
 Route::get('/wilayah', [WilayahController::class, 'index'])
     ->name('wilayah.index');
 
@@ -36,22 +39,31 @@ Route::get('/wilayah', [WilayahController::class, 'index'])
 Route::get('/pelanggan', [PelangganController::class, 'index'])
     ->name('pelanggan.index');
 
+Route::get('/api/pelanggan', function () {
+    return Pelanggan::all();
+})->name('api.pelanggan');
     // API publik untuk deployment
 Route::get('/api/lapangan', [LapanganApiController::class, 'index'])
     ->name('api.lapangan');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
+
     Route::get('/login', [AuthController::class, 'showLogin'])
         ->name('login');
 
     Route::post('/login', [AuthController::class, 'login'])
         ->name('login.proses');
+
 });
 
-// Hanya untuk yang SUDAH login
+// ==========================================
+// ROUTE KHUSUS PENGGUNA YANG SUDAH LOGIN
+// ==========================================
+
 Route::middleware('auth')->group(function () {
 
+    // Logout
     Route::post('/logout', [AuthController::class, 'logout'])
         ->name('logout');
 
@@ -62,13 +74,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/pesanan', [PesananController::class, 'store'])
         ->name('pesanan.store');
 
-    // Rekap pesanan: dijaga Gate (hanya admin)
+    // Rekap pesanan: hanya admin
     Route::get('/pesanan/rekap', [PesananController::class, 'rekap'])
         ->can('lihat-rekap')
         ->name('pesanan.rekap');
 
     // Edit pesanan: admin dan pengguna
     Route::middleware('role:admin,pengguna')->group(function () {
+
         Route::get('/pesanan/{pesanan}/edit', [PesananController::class, 'edit'])
             ->name('pesanan.edit')
             ->can('update', 'pesanan');
@@ -76,6 +89,7 @@ Route::middleware('auth')->group(function () {
         Route::put('/pesanan/{pesanan}', [PesananController::class, 'update'])
             ->name('pesanan.update')
             ->can('update', 'pesanan');
+
     });
 
     // Hapus pesanan: khusus admin
@@ -85,19 +99,24 @@ Route::middleware('auth')->group(function () {
         ->can('delete', 'pesanan');
 
 
-    // Daftar pengguna: dijaga Gate (hanya admin)
+    // Daftar pengguna: hanya admin
     Route::get('/pengguna', [UserController::class, 'index'])
         ->can('kelola-pengguna')
         ->name('pengguna.index');
 
+    // --------------------------------------
+    // PERALATAN
+    // --------------------------------------
+
+    // Tambah dan edit: admin dan petugas
     Route::middleware('peran:admin,petugas')->group(function () {
+
         Route::get('/peralatan/create', [PeralatanController::class, 'create'])
             ->name('peralatan.create');
 
         Route::post('/peralatan', [PeralatanController::class, 'store'])
             ->name('peralatan.store');
 
-        // Dijaga Policy (aturan per data)
         Route::get('/peralatan/{peralatan}/edit', [PeralatanController::class, 'edit'])
             ->name('peralatan.edit')
             ->can('update', 'peralatan');
@@ -105,8 +124,10 @@ Route::middleware('auth')->group(function () {
         Route::put('/peralatan/{peralatan}', [PeralatanController::class, 'update'])
             ->name('peralatan.update')
             ->can('update', 'peralatan');
+
     });
 
+    // Hapus peralatan: khusus admin
     Route::delete('/peralatan/{peralatan}', [PeralatanController::class, 'destroy'])
         ->name('peralatan.destroy')
         ->middleware('peran:admin')
